@@ -75,6 +75,7 @@
        border-bottom: 1px solid rgba(26,58,107,.2); }
   td { padding: 6px 4px; border-bottom: 1px solid rgba(26,58,107,.08); }
   th:not(:first-child), td:not(:first-child) { text-align: right; }
+  @media (max-width: 400px) { table { font-size: .8rem; } th, td { padding: 6px 2px; } }
   .cont { margin-top: 16px; }
   .cont h2 { color: var(--c-navy); font-size: 1.1rem; margin: 0 0 10px; }
   .cont .camp { font-size: .85rem; color: var(--c-muted); margin-top: 10px; }
@@ -186,7 +187,7 @@
     let h = '<p class="nume">' + titlu(cuv) + '</p>';
 
     if (s.total > 0) {
-      h += '<div class="total"><span class="eticheta">Total de plată</span><span class="suma">' + lei(s.total) + '</span></div>';
+      h += '<div class="total"><span class="eticheta">Rest de plată</span><span class="suma">' + lei(s.total) + '</span></div>';
     } else if (s.total < 0) {
       h += '<div class="ok">Nu aveți nimic de plată. Aveți un avans de ' + lei(-s.total) + '.</div>';
     } else {
@@ -207,8 +208,8 @@
 
     const active = luni.map((l, i) => [i, ...l]).filter(([i, p, , a]) => i <= cur && (p || a));
     if (active.length > 1 || s.achitat > 0) {
-      h += '<table><thead><tr><th>Luna</th><th>Ședințe</th><th>De plată</th><th>Achitat</th></tr></thead><tbody>' +
-        active.map(([i, p, d, a]) => '<tr><td>' + D.luni[i] + '</td><td>' + p + '</td><td>' + lei(d) + '</td><td>' + lei(a) + '</td></tr>').join('') +
+      h += '<table><thead><tr><th>Luna</th><th>Ședințe</th><th>De plată</th><th>Achitat</th><th>Rest</th></tr></thead><tbody>' +
+        active.map(([i, p, d, a]) => '<tr><td>' + D.luni[i] + '</td><td>' + p + '</td><td>' + lei(d) + '</td><td>' + lei(a) + '</td><td>' + lei(Math.max(0, d - a)) + '</td></tr>').join('') +
         '</tbody></table>';
     }
     return h;
